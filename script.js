@@ -167,5 +167,12 @@
   form.reset();
   form.hidden = false;
   build();
-  dropPetals(14, .6);
+
+  let firstFall = true;
+  new IntersectionObserver(([title]) => {
+    if (!title.isIntersecting) return;
+    const falling = document.querySelector('.petals').childElementCount;
+    dropPetals(14 - falling, firstFall ? .6 : 0);
+    firstFall = false;
+  }).observe(document.getElementById('title'));
 })();
