@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <path id="pine" d="M50 0 64 34 57 32 76 70 66 67 88 112 74 108 100 160 56 152V190H44V152L0 160 26 108 12 112 34 67 24 70 43 32 36 34Z"/>
+    <path id="petal" d="M0 0Q18-18 40-6Q24 16 0 0Z" fill="#EC8D8E"/>
+  </defs>
+  <rect width="512" height="512" fill="#1B4332"/>
+  <circle cx="256" cy="218" r="158" fill="#F3E7CE"/>
+  <g fill="#24563F">
+    <use xlink:href="#pine" transform="translate(-10 130) scale(1.5)"/>
+    <use xlink:href="#pine" transform="translate(372 130) scale(1.5)"/>
+  </g>
+  <path d="M0 400Q256 340 512 400V512H0Z" fill="#0E2A20"/>
+  <g transform="translate(146 122) scale(2.35)" stroke="#0E2A20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M66 112C108 118 122 78 98 54C100 78 84 88 64 92Z" fill="#FBF8F0"/>
+    <path d="M98 54C101 68 96 78 88 83L108 88C114 75 108 62 98 54Z" fill="#0E2A20"/>
+    <path d="M32 46C22 70 24 98 22 114H72C78 92 72 64 58 46Z" fill="#FBF8F0"/>
+    <path d="M22 4 37 16Q45 13 54 16L69 4 68 30Q62 46 46 56Q29 46 23 30Z" fill="#FBF8F0"/>
+    <path d="M22 4 37 16 25 24ZM69 4 54 16 66 24Z" fill="#0E2A20"/>
+    <path d="M32 33Q37 38 41 33M51 33Q55 38 60 33" fill="none"/>
+    <path d="M43 46H49L46 50Z" fill="#0E2A20"/>
+  </g>
+  <g transform="translate(152 330) scale(1.73)" fill="#F3E7CE" stroke="#0E2A20" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 14Q32-4 60 14Q88-4 120 14V62Q88 44 60 62Q32 44 0 62Z"/>
+    <path d="M60 14V62M14 26Q32 16 48 26M14 40Q32 30 48 40M72 26Q88 16 106 26M72 40Q88 30 106 40" fill="none"/>
+  </g>
+  <use xlink:href="#petal" transform="translate(122 118) rotate(20)"/>
+  <use xlink:href="#petal" transform="translate(354 112) rotate(-35)"/>
+  <use xlink:href="#petal" transform="translate(372 300) rotate(50) scale(.85)"/>
+</svg>

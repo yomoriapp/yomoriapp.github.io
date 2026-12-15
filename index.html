@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yomori: a calm manga reader for iPhone and iPad</title>
+<meta name="description" content="Yomori is a calm manga reader for iPhone and iPad. Discover series, read in book or vertical layout, keep a library and take chapters offline.">
+<meta name="theme-color" content="#0E2A20">
+<!-- Social previews need absolute addresses: change these three if the site moves. -->
+<link rel="canonical" href="https://khorbushko.github.io/yomori_web/">
+<meta property="og:url" content="https://khorbushko.github.io/yomori_web/">
+<meta property="og:image" content="https://khorbushko.github.io/yomori_web/assets/share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yomori">
+<meta property="og:description" content="A calm manga reader for iPhone and iPad.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- App Store: once the app is live, add <meta name="apple-itunes-app" content="app-id=YOUR_ID"> here. -->
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/TroubleSide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="assets/icon.webp" width="36" height="36" alt="">Yomori</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#support">Support</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+    <a href="#rights">Rights</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="night" id="top" aria-labelledby="title">
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="forest" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <path id="pine" d="M50 0 64 34 57 32 76 70 66 67 88 112 74 108 100 160 56 152V190H44V152L0 160 26 108 12 112 34 67 24 70 43 32 36 34Z"/>
+    </defs>
+    <g fill="#24563F">
+      <use href="#pine" transform="translate(40 110) scale(1.3)"/><use href="#pine" transform="translate(190 150) scale(1.1)"/><use href="#pine" transform="translate(350 120) scale(1.25)"/><use href="#pine" transform="translate(560 165) scale(1)"/><use href="#pine" transform="translate(760 140) scale(1.1)"/><use href="#pine" transform="translate(930 170) scale(1)"/><use href="#pine" transform="translate(1130 125) scale(1.25)"/><use href="#pine" transform="translate(1330 150) scale(1.1)"/><use href="#pine" transform="translate(1470 100) scale(1.35)"/>
+      <path d="M0 330Q400 290 800 330T1600 320V420H0Z"/>
+    </g>
+    <g fill="#163D2D">
+      <use href="#pine" transform="translate(-50 90) scale(1.8)"/><use href="#pine" transform="translate(110 180) scale(1.2)"/><use href="#pine" transform="translate(260 160) scale(1.35)"/><use href="#pine" transform="translate(680 215) scale(1)"/><use href="#pine" transform="translate(1040 200) scale(1.1)"/><use href="#pine" transform="translate(1250 165) scale(1.35)"/><use href="#pine" transform="translate(1420 80) scale(1.85)"/>
+      <path d="M0 375Q300 345 700 378T1600 360V420H0Z"/>
+    </g>
+  </svg>
+  <div class="petals" aria-hidden="true"></div>
+
+  <div class="hero">
+    <div class="pitch">
+      <h1 id="title">Yomori</h1>
+      <p class="lead">A calm manga reader for iPhone and iPad. Find a series, settle in, and pick up exactly where you left off.</p>
+      <!-- App Store: replace this paragraph with <a class="store" href="https://apps.apple.com/app/idYOUR_ID">Get Yomori on the App Store</a> -->
+      <p class="store">Coming soon to the App Store</p>
+      <p class="fine">Requires iOS or iPadOS 17 or later. No account, no ads, no tracking.</p>
+    </div>
+
+    <div class="demo" role="group" aria-label="Try the Yomori reader">
+      <div class="phone">
+        <div class="screen" id="reader" tabindex="0" role="group" aria-roledescription="manga reader" aria-label="Sample manga. Use the arrow keys to turn pages.">
+          <img class="fallback" src="assets/icon.webp" alt="Yomori app icon: an open manga under a full moon and a sakura branch">
+        </div>
+      </div>
+      <form class="controls" hidden>
+        <fieldset>
+          <legend>Layout</legend>
+          <label><input type="radio" name="layout" value="book" checked><span>Book</span></label>
+          <label><input type="radio" name="layout" value="vertical"><span>Vertical</span></label>
+        </fieldset>
+        <fieldset id="direction">
+          <legend>Direction</legend>
+          <label><input type="radio" name="direction" value="rtl" checked><span>Manga</span></label>
+          <label><input type="radio" name="direction" value="ltr"><span>Western</span></label>
+        </fieldset>
+        <div class="progress">
+          <label for="page">Page</label>
+          <input type="range" id="page" min="1" max="6" value="1" dir="rtl">
+          <output id="count" for="page">1 of 6</output>
+        </div>
+        <p class="hint" id="hint">Tap the left side of the page to turn it.</p>
+      </form>
+    </div>
+  </div>
+  <svg class="mist" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V58H250A17 17 0 0 0 250 24H590A17 17 0 0 1 590 58H500A15 15 0 0 0 500 88H930A15 15 0 0 0 930 58H860A20 20 0 0 1 860 18H1290A20 20 0 0 1 1290 58H1210A14 14 0 0 0 1210 86H1600V120Z"/></svg>
+</section>
+
+<section class="paper" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <h2 id="features-title">Everything between the first page and the last</h2>
+    <p class="intro">The name comes from 夜森, “night forest”: a quiet place to wander through stories.</p>
+
+    <div class="manga">
+      <div class="row">
+        <article class="panel a"><div>
+          <svg class="covers" viewBox="0 0 384 112" aria-hidden="true"><g stroke="#10241c" stroke-width="3"><path fill="#1B4332" d="M2 10H70V102H2Z"/><path fill="#EC8D8E" d="M80 10H148V102H80Z"/><path fill="#F3E7CE" d="M158 2H232V110H158Z"/><path fill="#4AA055" d="M242 10H310V102H242Z"/><path fill="#0E2A20" d="M320 10H382V102H320Z"/></g><circle cx="40" cy="44" r="17" fill="#F3E7CE"/><path d="M80 88 106 50 122 70 132 58 148 82V102H80Z" fill="#10241c"/><use href="#pine" fill="#1B4332" transform="translate(172 22) scale(.46)"/><path d="M244 62Q260 50 276 62T308 62M244 78Q260 66 276 78T308 78" fill="none" stroke="#F3E7CE" stroke-width="4"/><path d="M336 74Q352 30 368 34Q364 66 336 74Z" fill="#EC8D8E"/></svg>
+          <h3>Find the next story</h3>
+          <p>One search covers several catalogs. Browse by genre, or see recommendations based on what you like and read. Each title brings its synopsis, ratings, characters and official links together.</p>
+        </div></article>
+        <article class="panel b ink"><div>
+          <svg viewBox="0 0 200 90" aria-hidden="true"><circle cx="150" cy="42" r="30" fill="#F3E7CE"/><path d="M0 90V66Q50 50 100 68T200 62V90Z" fill="#24563F"/><g fill="#4AA055"><use href="#pine" transform="translate(14 20) scale(.32)"/><use href="#pine" transform="translate(52 30) scale(.26)"/></g></svg>
+          <h3>Read without a signal</h3>
+          <p>Download chapters, pause or resume the queue, and choose full quality or data saver. Finished chapters can clear themselves away.</p>
+        </div></article>
+      </div>
+      <div class="row flip">
+        <article class="panel a tone"><div>
+          <h3>A page that fits you</h3>
+          <p>Book or vertical layout, either reading direction, page curl or push. Dim the page, add a warm tint, zoom in, or turn your phone for two pages side by side.</p>
+        </div></article>
+        <article class="panel b"><div>
+          <div class="calendar" aria-hidden="true"></div>
+          <h3>A library that remembers</h3>
+          <p>Bookmarks, favorites, a reading list and your history. Reading time, streaks and a 12-week calendar show how far you have come.</p>
+        </div></article>
+      </div>
+      <div class="row">
+        <article class="panel a ink"><div>
+          <h3>Back in one tap</h3>
+          <p>Home and Lock Screen widgets and a Siri shortcut open the page you left. If you want, Yomori tells you when a series has a new chapter or reminds you to read.</p>
+        </div></article>
+        <article class="panel b"><div>
+          <h3>Small rewards</h3>
+          <p>Earn achievements for exploring genres, finishing series and keeping a streak. Choose a green or red theme with a matching icon, in light or dark, in English or Ukrainian.</p>
+        </div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="support" aria-labelledby="support-title">
+  <div class="wrap narrow">
+    <h2 id="support-title">Support</h2>
+    <p class="intro">Questions, problems and content reports all go to the developer, Kyryl Horbushko.</p>
+    <p><a class="button" href="mailto:khorbushko@gmail.com?subject=Yomori%20support">Email khorbushko@gmail.com</a></p>
+    <p>For a problem, include your device model, iOS version and the manga title it happened with.</p>
+
+    <div class="faq">
+      <details>
+        <summary>How do I delete my data?</summary>
+        <p>Open Settings in Yomori and tap “Clear user data” in the Storage section. This removes your bookmarks, lists, reading progress, history, statistics, achievements and search history. Settings, downloads and the image cache are kept. Deleting the app removes everything it stored on the device.</p>
+      </details>
+      <details>
+        <summary>How do I free up space?</summary>
+        <p>In Settings, open Storage to delete single chapters, a whole manga or every download, or to clear the image cache. Turn on “Remove finished chapters” to delete downloads once you have read them.</p>
+      </details>
+      <details>
+        <summary>How do I stop notifications?</summary>
+        <p>Turn each kind off in Yomori under Settings, Notifications, or turn them all off in the Settings app of your device.</p>
+      </details>
+      <details>
+        <summary>A chapter is missing or will not load. Why?</summary>
+        <p>Chapters come from outside services. A chapter may be missing in your language, removed at its source, or available only on the publisher’s site. If a service is busy, wait a moment and try again.</p>
+      </details>
+      <details>
+        <summary>How do I report a title, page or comment?</summary>
+        <p>Email the address above with the title, the chapter and what is wrong. Comments shown in Yomori come from mangra.app, so you can also report them there. Rights holders can follow the steps under <a href="#removal">Request removal</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="legal" id="legal">
+<div class="legal-grid">
+<nav class="toc" aria-label="Legal">
+  <a href="#privacy">Privacy policy</a>
+  <a href="#terms">Terms of use</a>
+  <a href="#rights">Rights and credits</a>
+  <a href="#removal">Request removal</a>
+</nav>
+<div class="legal-text">
+
+<section id="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Privacy policy</h2>
+  <p class="date">Effective <time datetime="2026-12-15">15 December 2026</time></p>
+  <p>This policy covers the Yomori app for iPhone and iPad and this website. Kyryl Horbushko (“I”, “me”) develops Yomori and is responsible for it.</p>
+  <div class="short">
+    <h3>In short</h3>
+    <ul>
+      <li>I do not collect personal data through the app. There is no account and no Yomori server.</li>
+      <li>There are no ads, no analytics and no tracking.</li>
+      <li>Your library, history and settings are stored on your device.</li>
+      <li>To show manga, the app connects to outside services, and they receive your IP address and your requests.</li>
+    </ul>
+  </div>
+
+  <h3>What stays on your device</h3>
+  <p>Yomori stores the following so that it can work. None of it is sent to me.</p>
+  <ul>
+    <li>Bookmarks, favorites, reading lists and reading progress</li>
+    <li>Reading history, titles you opened from search, reading time and achievements</li>
+    <li>Downloaded chapters, cached images and saved answers from services</li>
+    <li>Your settings, including languages, reader options and notification choices</li>
+  </ul>
+  <p>Downloaded chapters are excluded from backups. If you use iCloud Backup or back up to a computer, the other data may be part of your backup. Your agreement with Apple covers iCloud; I cannot see your backups.</p>
+
+  <h3>What outside services receive</h3>
+  <p>When the app loads a catalog, chapter or image, your device contacts the service directly. As with any website, the service receives your IP address, the time and the address requested. The app identifies itself only as “Yomori/1.0 (iOS)”. It does not send your name, email, a device identifier or an advertising identifier.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Services that receive requests">
+  <table>
+    <thead><tr><th scope="col">Service</th><th scope="col">What the app requests</th><th scope="col">Their policies</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">MangaDex</th><td>Searches, titles, chapters, covers and page images. Pages may come from servers in its MangaDex@Home network, which are run by volunteers.</td><td><a href="https://mangadex.org/about">About MangaDex</a></td></tr>
+      <tr><th scope="row">Mangra</th><td>Searches, titles, chapters, page images and comments, only when you rank Ukrainian above English in your manga languages. Mangra states that it keeps request logs, including IP addresses, for 90 days.</td><td><a href="https://mangra.app/privacy">Privacy</a>, <a href="https://mangra.app/terms">terms</a></td></tr>
+      <tr><th scope="row">AniList</th><td>Title details, characters, recommendations and images.</td><td><a href="https://anilist.co/terms">Terms and privacy</a></td></tr>
+      <tr><th scope="row">Jikan</th><td>Scores and details from MyAnimeList. Images may load from MyAnimeList itself.</td><td><a href="https://jikan.moe">Jikan</a>, <a href="https://myanimelist.net/about/privacy_policy">MyAnimeList privacy</a></td></tr>
+      <tr><th scope="row">MangaBaka</th><td>Searches, publishers, ratings and links.</td><td><a href="https://mangabaka.org/about/privacy">Privacy</a>, <a href="https://mangabaka.org/about/terms">terms</a></td></tr>
+      <tr><th scope="row">Hikka</th><td>Ukrainian titles and descriptions, when the app is in Ukrainian.</td><td><a href="https://hikka.io">Hikka</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Some requests happen without a tap. The app asks about titles you have saved or read to check for new chapters and to build recommendations. These checks can also run in the background. You can turn off Background App Refresh for Yomori in the Settings app of your device.</p>
+  <p>Each service handles what it receives under its own policy, and its servers may be in another country.</p>
+
+  <h3>Links to other sites</h3>
+  <p>Some chapters and links open a publisher’s or another site in Apple’s in-app Safari view. That site’s own privacy policy applies there. I cannot see what you do on it. Yomori does note on your device that you opened a chapter and for how long, for your history and achievements.</p>
+
+  <h3>Notifications and permissions</h3>
+  <p>Notifications are optional. Your device creates them itself; no push service is involved. Yomori does not ask for your location, contacts, photos, camera, microphone or permission to track you.</p>
+
+  <h3>Apple</h3>
+  <p>Apple handles downloads from the App Store under <a href="https://www.apple.com/legal/privacy/">its privacy policy</a>. If you chose to share analytics with app developers, Apple may show me crash reports and usage totals that do not identify you.</p>
+
+  <h3>If you email me</h3>
+  <p>I receive your address and what you write. I use it only to answer you and handle your request, and I keep it no longer than that requires. I do not sell it or share it, unless the law requires it. My email is hosted by Google, under <a href="https://policies.google.com/privacy">its privacy policy</a>.</p>
+
+  <h3>This website</h3>
+  <p>This site sets no cookies and has no analytics. Its fonts and images come from the site itself. GitHub Pages hosts it and may log visitors’ IP addresses for security, under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+  <h3>Keeping and deleting data</h3>
+  <p>Data on your device stays until you delete it. In Settings, “Clear user data” removes your library, progress, history, statistics and achievements. The Storage page there deletes downloads and the image cache. Deleting the app removes all of it from the device. Copies in your backups are yours to manage.</p>
+
+  <h3>Your rights</h3>
+  <p>Depending on where you live, for example under the GDPR or California law, you may have the right to access, correct, delete, restrict or receive a copy of your personal data, and to object to its use. I hold no data from the app, so this applies to emails you have sent me. Write to me and I will act on your request. Where the GDPR applies, I process emails on the basis of my legitimate interest in answering them. You can also complain to your data protection authority. I do not sell personal information or share it for advertising.</p>
+
+  <h3>Children</h3>
+  <p>Yomori is not directed at children under 13, or under the minimum age in your country, and I do not knowingly collect their data. If you think a child has emailed me personal data, tell me and I will delete it.</p>
+
+  <h3>Changes</h3>
+  <p>If this policy changes, I will post the new version here with a new date. I will also describe important changes in the app’s release notes.</p>
+
+  <h3>Contact</h3>
+  <p>Kyryl Horbushko, <a href="mailto:khorbushko@gmail.com?subject=Yomori%20privacy">khorbushko@gmail.com</a></p>
+</section>
+
+<section id="terms" aria-labelledby="terms-title">
+  <h2 id="terms-title">Terms of use</h2>
+  <p class="date">Effective <time datetime="2026-12-15">15 December 2026</time></p>
+  <p>These terms are between you and Kyryl Horbushko, the developer of Yomori. By using the app you accept them. If you do not agree, please do not use it.</p>
+
+  <h3>Your licence</h3>
+  <p>Yomori is licensed to you, not sold, under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s Standard End User Licence Agreement</a> (EULA). These terms add to it. If the two conflict, the EULA applies. You may use Yomori for personal, non-commercial reading on Apple devices that you own or control, as the App Store rules allow.</p>
+
+  <h3>Content from others</h3>
+  <p>Yomori is a reader. It does not host manga, and I do not own, upload or sell any. Catalogs, chapters, images and comments come from independent services, and publishers’ chapters open on the publishers’ own sites. The authors, artists, publishers, translators and services keep their rights.</p>
+  <p>Using Yomori gives you no rights to that content. You agree to:</p>
+  <ul>
+    <li>read only what you may lawfully access where you live</li>
+    <li>use downloads only for your own offline reading, and not copy, share or sell them</li>
+    <li>follow the terms of each service, listed under <a href="#rights">Rights and credits</a></li>
+    <li>not overload, scrape or bypass the limits of the app or those services</li>
+  </ul>
+  <p>Please support creators by buying official releases where you can.</p>
+
+  <h3>Mature content</h3>
+  <p>Some manga contains violence, suggestive scenes or other mature themes. Ratings come from the services and can be wrong. Follow the age rating on the App Store. Parents can limit apps by age with Screen Time. If you find something that should not be there, <a href="#support">report it</a>.</p>
+
+  <h3>Comments</h3>
+  <p>Comments shown in the app are written by readers on mangra.app and are their own views. You cannot post comments from Yomori. I do not tolerate abusive or unlawful content. Report it and I will review it.</p>
+
+  <h3>Price</h3>
+  <p>Yomori has no ads, subscriptions or in-app purchases. Your carrier may charge for mobile data.</p>
+
+  <h3>Availability and changes</h3>
+  <p>Outside services can change, remove content or stop at any time. Features that depend on them may then change or stop working. I may update Yomori or end it. I do not promise that any title, language or feature will stay available.</p>
+
+  <h3>No warranty</h3>
+  <p>To the extent the law allows, Yomori is provided “as is” and “as available”, without warranties of any kind. I do not guarantee that it is free of errors or that content is accurate, complete or lawful in every country.</p>
+
+  <h3>Limit of liability</h3>
+  <p>To the extent the law allows, I am not liable for indirect or consequential loss, for lost data, or for content or services provided by others. Nothing here limits rights that the law does not let you give up, including your rights as a consumer.</p>
+
+  <h3>Apple</h3>
+  <ul>
+    <li>This agreement is between you and me, not Apple. I, not Apple, am responsible for Yomori and its content.</li>
+    <li>I provide support. Apple has no duty to maintain or support the app.</li>
+    <li>If Yomori fails to meet a warranty that applies, you may notify Apple, which will refund any price you paid for it. To the extent the law allows, Apple has no other warranty obligation.</li>
+    <li>I, not Apple, handle claims about the app, including product liability, legal compliance, consumer protection, privacy and intellectual property.</li>
+    <li>You confirm that you are not in a country under a US government embargo or listed by it as supporting terrorism, and that you are not on a US list of prohibited or restricted parties.</li>
+    <li>Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.</li>
+  </ul>
+
+  <h3>Ending use</h3>
+  <p>You can stop at any time by deleting the app. Your licence ends if you break these terms. You must then stop using Yomori and delete it.</p>
+
+  <h3>Changes to these terms</h3>
+  <p>I may update these terms and will post the new version here with a new date. If you keep using the app after that, the new terms apply.</p>
+
+  <h3>Contact</h3>
+  <p>Kyryl Horbushko, <a href="mailto:khorbushko@gmail.com?subject=Yomori%20terms">khorbushko@gmail.com</a></p>
+</section>
+
+<section id="rights" aria-labelledby="rights-title">
+  <h2 id="rights-title">Rights and credits</h2>
+  <p>All manga titles, characters, artwork and text belong to their creators and publishers. Translations belong to the people and groups who made them. Service names and logos belong to their owners. Yomori is an independent app. It is not affiliated with, sponsored by or endorsed by any service or publisher named here.</p>
+
+  <h3>Content services</h3>
+  <dl>
+    <dt><a href="https://mangadex.org">MangaDex</a></dt>
+    <dd>Catalog, chapters, covers and page images. Chapters are uploaded by scanlation groups and publishers, who deserve the credit for them. <a href="https://api.mangadex.org/docs/">API rules</a></dd>
+    <dt><a href="https://mangra.app">Mangra</a></dt>
+    <dd>Ukrainian translations by its translator teams, and readers’ comments. <a href="https://mangra.app/terms">Terms</a></dd>
+    <dt><a href="https://anilist.co">AniList</a></dt>
+    <dd>Characters, staff, related titles, recommendations, scores and images. <a href="https://docs.anilist.co/guide/terms-of-use">API terms</a></dd>
+    <dt><a href="https://jikan.moe">Jikan</a></dt>
+    <dd>An unofficial API for <a href="https://myanimelist.net">MyAnimeList</a> scores and details. <a href="https://myanimelist.net/about/terms_of_use">MyAnimeList terms</a></dd>
+    <dt><a href="https://mangabaka.org">MangaBaka</a></dt>
+    <dd>Publishers, licence status, ratings and links, combining data from AniList, MangaUpdates, MyAnimeList, Kitsu, Anime News Network, Anime-Planet and Shikimori. MangaBaka’s own data is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://mangabaka.org/about/terms">Terms</a></dd>
+    <dt><a href="https://hikka.io">Hikka</a></dt>
+    <dd>Ukrainian titles, descriptions, genres and character names.</dd>
+  </dl>
+
+  <h3>Official publishers</h3>
+  <p>Yomori links to chapters on these sites and does not copy their pages: <a href="https://mangaplus.shueisha.co.jp">MANGA Plus by SHUEISHA</a> (<a href="https://mangaplus.shueisha.co.jp/terms/eng">terms</a>), <a href="https://www.viz.com">VIZ</a> (<a href="https://www.viz.com/terms">terms</a>) and <a href="https://kodansha.us">Kodansha</a>.</p>
+
+  <h3 id="removal">Request removal</h3>
+  <p>Creators, publishers and translation groups can ask for a work to be made unavailable in Yomori. Email <a href="mailto:khorbushko@gmail.com?subject=Yomori%20removal%20request">khorbushko@gmail.com</a> with:</p>
+  <ul>
+    <li>your name, and the rights holder or group you represent</li>
+    <li>the work and where it appears, with links if you have them</li>
+    <li>a statement that you own the rights or may act for the owner, and that the request is accurate</li>
+  </ul>
+  <p>I review every request and honour valid ones. Yomori does not host the files, so please also contact the service that does. That removes the work for everyone.</p>
+
+  <h3>Fonts</h3>
+  <dl>
+    <dt><a href="https://www.fontspace.com/troubleside-font-f58132">TroubleSide</a></dt>
+    <dd>Evgeny Koroletov. SIL Open Font License 1.1. <a href="assets/fonts/TroubleSide-LICENSE.txt">Licence</a></dd>
+    <dt><a href="https://github.com/arrowtype/shantell-sans">Shantell Sans</a></dt>
+    <dd>Arrow Type: Stephen Nixon, Anya Danilova and Shantell Martin. SIL Open Font License 1.1. <a href="assets/fonts/ShantellSans-OFL.txt">Licence</a></dd>
+    <dt>Gokure Japan</dt>
+    <dd>© 2026 Yoga Letter (Isroni Yoga Prasetya). All rights reserved. Used for the wordmark inside the app, not on this site.</dd>
+  </dl>
+
+  <h3>Open-source software</h3>
+  <p>Yomori is built with these projects. Thank you to everyone who maintains them.</p>
+  <ul class="libs">
+    <li><a href="https://github.com/pointfreeco/swift-composable-architecture">The Composable Architecture</a>, swift-dependencies and related libraries, Point-Free (MIT)</li>
+    <li><a href="https://github.com/airbnb/lottie-ios">Lottie for iOS</a>, Airbnb (Apache 2.0)</li>
+    <li><a href="https://github.com/velos/FlowStack">FlowStack</a>, Velos (MIT), modified</li>
+    <li><a href="https://github.com/LiYanan2004/MarkdownView">MarkdownView</a> and <a href="https://github.com/LiYanan2004/RichText">RichText</a>, LiYanan2004 (MIT)</li>
+    <li><a href="https://github.com/simibac/ConfettiSwiftUI">ConfettiSwiftUI</a>, Simon Bachmann (MIT)</li>
+    <li><a href="https://github.com/exyte/FloatingButton">FloatingButton</a>, exyte (MIT)</li>
+    <li><a href="https://github.com/raspu/Highlightr">Highlightr</a>, Juan Pablo Illanes (MIT)</li>
+    <li><a href="https://github.com/mgriebling/SwiftMath">SwiftMath</a>, Computer Inspirations (MIT)</li>
+    <li><a href="https://github.com/swiftlang/swift-markdown">Swift Markdown</a>, <a href="https://github.com/swiftlang/swift-syntax">Swift Syntax</a> and <a href="https://github.com/apple/swift-collections">Swift Collections</a>, Apple and the Swift project (Apache 2.0)</li>
+    <li><a href="https://github.com/swiftlang/swift-cmark">swift-cmark</a>, John MacFarlane and contributors (BSD 2-Clause)</li>
+  </ul>
+
+  <h3>Trademarks</h3>
+  <p>Apple, iPhone, iPad, Siri, Safari, iCloud and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. The sample manga on this page was drawn for this site.</p>
+</section>
+
+</div>
+</div>
+</div>
+</main>
+
+<footer>
+  <p>© 2026 Kyryl Horbushko</p>
+  <nav aria-label="Footer">
+    <a href="#support">Support</a>
+    <a href="#privacy">Privacy policy</a>
+    <a href="#terms">Terms of use</a>
+    <a href="#rights">Rights and credits</a>
+  </nav>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
